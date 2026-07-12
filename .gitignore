@@ -1,0 +1,17 @@
+venv/
+venv310/
+__pycache__/
+*.pyc
+*.pyo
+shona_scrapper/venv/
+shona_scrapper/data/final/
+shona_scrapper/data/*.jsonl
+shona_scrapper/logs/
+data/raw/
+data/shona_corpus_chunks/
+processed/
+*.bz2
+*.xml
+*.pdf
+*.gz
+.env

@@ -1,0 +1,13 @@
+torch
+transformers
+datasets
+peft
+accelerate
+bitsandbytes
+sentencepiece
+faiss-cpu
+scikit-learn
+pandas
+numpy
+gradio
+tqdm

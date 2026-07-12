@@ -1,0 +1,45 @@
+import json
+import glob
+import re
+from pathlib import Path
+
+RAW_DIR = "../data/processed/wiki_shona"
+OUT_FILE = "../data/processed/shona_corpus.txt"
+
+def clean_text(text):
+    # Remove excessive whitespace
+    text = re.sub(r"\s+", " ", text)
+
+    # Remove references like [1], [2]
+    text = re.sub(r"\[\d+\]", "", text)
+
+    # Remove leftover markup
+    text = re.sub(r"\{\{.*?\}\}", "", text)
+
+    return text.strip()
+
+def main():
+    total_docs = 0
+    total_chars = 0
+
+    with open(OUT_FILE, "w", encoding="utf-8") as out:
+        for file in glob.glob(f"{RAW_DIR}/**/*.json", recursive=True):
+            with open(file, encoding="utf-8") as f:
+                for line in f:
+                    article = json.loads(line)
+                    text = clean_text(article.get("text", ""))
+
+                    # Filter short articles
+                    if len(text) < 300:
+                        continue
+
+                    out.write(text + "\n\n")
+                    total_docs += 1
+                    total_chars += len(text)
+
+    print(f"Articles kept: {total_docs}")
+    print(f"Total characters: {total_chars:,}")
+
+if __name__ == "__main__":
+    main()
+
